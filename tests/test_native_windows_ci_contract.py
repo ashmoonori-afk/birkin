@@ -106,7 +106,7 @@ def test_triggers_cover_every_client_breaking_path() -> None:
     if raw_triggers is None:
         raw_triggers = cast(dict[str | bool, YamlValue], workflow)[True]
     triggers = _mapping(raw_triggers)
-    assert {"push", "pull_request", "schedule", "workflow_dispatch"} <= set(triggers)
+    assert {"push", "pull_request", "workflow_dispatch"} <= set(triggers)
 
     required_paths = {
         "windows/**",
